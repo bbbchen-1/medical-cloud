@@ -26,6 +26,7 @@ buildNumber.properties
 # OS
 .DS_Store
 Thumbs.db
+dump.rdb
 
 # Logs
 logs/
