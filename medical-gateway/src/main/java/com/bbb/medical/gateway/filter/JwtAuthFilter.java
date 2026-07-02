@@ -47,11 +47,13 @@ public class JwtAuthFilter implements GlobalFilter, Ordered {
     private boolean isWhiteListed(String path) {
         return path.startsWith("/api/auth/login")
                 || path.startsWith("/api/auth/register")
+                || path.contains("/v3/api-docs")
                 || path.startsWith("/doc.html")
                 || path.startsWith("/webjars/")
                 || path.startsWith("/v3/api-docs")
                 || path.startsWith("/swagger-resources")
-                || path.startsWith("/favicon.ico");
+                || path.startsWith("/favicon.ico")
+                || path.startsWith("/knife4j/");
     }
 
     @Override
