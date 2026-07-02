@@ -1,0 +1,53 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: medical-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+      routes:
+        - id: medical-auth
+          uri: lb://medical-auth
+          predicates:
+            - Path=/api/auth/**,/api/users/**,/api/roles/**
+        - id: medical-patient
+          uri: lb://medical-patient
+          predicates:
+            - Path=/api/patients/**
+        - id: medical-doctor
+          uri: lb://medical-doctor
+          predicates:
+            - Path=/api/doctors/**,/api/departments/**,/api/schedules/**
+        - id: medical-appointment
+          uri: lb://medical-appointment
+          predicates:
+            - Path=/api/appointments/**
+        - id: medical-record
+          uri: lb://medical-record
+          predicates:
+            - Path=/api/records/**,/api/diagnoses/**,/api/prescriptions/**
+        - id: medical-pharmacy
+          uri: lb://medical-pharmacy
+          predicates:
+            - Path=/api/medicines/**,/api/inventories/**
+
+knife4j:
+  gateway:
+    enabled: true
+    strategy: discover
+    discover:
+      enabled: true
+      version: openapi3
+      excluded-services:
+        - medical-gateway
+
+logging:
+  level:
+    com.bbb.medical: info
